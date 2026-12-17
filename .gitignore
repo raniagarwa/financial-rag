@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vercel/
+data/
+chroma_db/
+embeddings_cache.json
+ingested_files.json
+rag_index.zip
+.pytest_cache/

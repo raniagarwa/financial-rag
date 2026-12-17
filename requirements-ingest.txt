@@ -1,0 +1,10 @@
+# Local ingestion pipeline + tests (not deployed). Also needs the Tesseract binary - see README.
+-r requirements.txt
+pymupdf
+pytesseract
+pillow
+chromadb
+python-dotenv
+uvicorn
+pytest
+httpx

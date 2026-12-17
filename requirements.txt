@@ -1,0 +1,4 @@
+# Runtime dependencies of the deployed chatbot (this is the file Vercel installs)
+fastapi>=0.110
+numpy>=1.26
+google-genai>=1.0

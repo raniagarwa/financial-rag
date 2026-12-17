@@ -1,0 +1,10 @@
+data/
+chroma_db/
+embeddings_cache.json
+ingested_files.json
+tests/
+scripts/
+*.ipynb
+*.pdf
+.env
+sample_answers.md
