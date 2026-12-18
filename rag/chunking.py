@@ -55,10 +55,13 @@ def table_chunks(rows):
 def make_chunks(pages):
     """pages (from extract.py) -> list of {id, text, meta}. Metadata on every chunk:
     source_document, page_number, document_type (text|ocr|mixed), chunk_kind (text|table|overview)."""
-    chunks = []
+    chunks, seen = [], set()
 
     def add(src, pg, dtype, kind, text):
         cid = hashlib.sha1(f"{src}|{pg}|{kind}|{text}".encode()).hexdigest()[:20]
+        if cid in seen:          # identical text twice on one page (repeated table/header): keep one
+            return
+        seen.add(cid)
         chunks.append(dict(id=cid, text=text, meta=dict(
             source_document=src, page_number=pg, document_type=dtype, chunk_kind=kind)))
 

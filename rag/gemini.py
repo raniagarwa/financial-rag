@@ -1,8 +1,4 @@
-"""Thin wrapper around the Gemini API with retry + quota handling.
-
-Used both by ingestion (document embeddings) and by the chatbot (query embedding
-and answer generation).
-"""
+"""Thin wrapper around the Gemini API (answer generation only) with retry + quota handling."""
 import time
 from functools import lru_cache
 
@@ -52,18 +48,6 @@ def _retry(fn, attempts: int, base: float):
                 raise GeminiError(msg) from e
             time.sleep(min(60, base * 2 ** attempt))
     raise GeminiError("unreachable")
-
-
-def embed_texts(texts, task: str, attempts: int = 6, base: float = 5.0):
-    """task: 'RETRIEVAL_DOCUMENT' for chunks, 'RETRIEVAL_QUERY' for questions."""
-    from google.genai import types
-
-    def call():
-        r = _client().models.embed_content(
-            model=config.EMBED_MODEL, contents=list(texts),
-            config=types.EmbedContentConfig(task_type=task, output_dimensionality=config.EMBED_DIM))
-        return [list(e.values) for e in r.embeddings]
-    return _retry(call, attempts, base)
 
 
 def generate(system: str, prompt: str, attempts: int = 6, base: float = 5.0) -> str:

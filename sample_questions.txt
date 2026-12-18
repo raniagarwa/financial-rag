@@ -1,6 +1,4 @@
-# One question per line. Edit these to match your dataset (company / file names / periods).
-# They mirror the four question types from the assignment.
-What was the net profit (profit after tax) of Adani Green Energy for FY 2017-18?
-List the total liabilities as at 31st March 2018 from the balance sheet.
-Compare the cash flow from operating activities for FY 2017-18 and FY 2016-17.
-What company is the document agel_FY18.pdf about?
+What was the profit for the year (net profit) of Adani Green Energy in agel_FY25.pdf?
+List the total liabilities from the balance sheet in agel_FY18.pdf.
+Compare the net cash from operating activities for FY 2017-18 and FY 2016-17 in agel_FY18.pdf.
+What company is the document waree_FY23.pdf about?

@@ -13,32 +13,28 @@ except ImportError:
 # ---- locations -------------------------------------------------------------
 DATA_DIR = ROOT / "data"                      # input PDFs / images
 DB_DIR = str(ROOT / "chroma_db")              # local ChromaDB (ingestion side)
-CACHE_FILE = ROOT / "embeddings_cache.json"   # chunk_id -> vector; makes ingestion resumable
-MANIFEST = ROOT / "ingested_files.json"       # sha256 of files that are fully indexed
+EXTRACT_CACHE = ROOT / "extract_cache"        # per-file extraction/OCR results (OCR is the slow part)
 INDEX_DIR = ROOT / "index_data"               # exported file-based index (deployed with the app)
 COLLECTION = "financial_docs"
 
-# ---- models ----------------------------------------------------------------
-# The SAME embedding model/dimension must be used for ingestion and for queries.
-EMBED_MODEL = os.environ.get("EMBED_MODEL", "gemini-embedding-001")
-EMBED_DIM = 768
-LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
+# ---- generation model (only network dependency at runtime) ------------------
+LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite")
 
-# ---- extraction / chunking (changing these changes chunk ids -> re-embedding!) --
+# ---- extraction / chunking ---------------------------------------------------
+EXTRACT_VERSION = "1"   # bump to invalidate extract_cache after changing the settings below
 MIN_TEXT_CHARS = 100    # a page with less text than this is treated as scanned -> OCR
 OCR_DPI = 200
 CHUNK_SIZE = 1000       # characters
 CHUNK_OVERLAP = 150
 TABLE_CHUNK = 1500      # max characters per table chunk (header row repeated)
 
-# ---- retrieval -------------------------------------------------------------
-TOP_K = 10
-MAX_HISTORY_MESSAGES = 6
+# ---- embeddings (local LSA: TF-IDF + truncated SVD, trained on the documents) ---
+LSA_DIM = 256
+LSA_MAX_VOCAB = 50000
 
-# ---- free-tier friendly embedding budget ------------------------------------
-EMBED_BATCH = int(os.environ.get("EMBED_BATCH", "50"))          # texts per request
-EMBED_SLEEP = float(os.environ.get("EMBED_SLEEP", "35"))        # seconds between requests
-EMBED_DAILY_BUDGET = int(os.environ.get("EMBED_DAILY_BUDGET", "85"))  # requests per run
+# ---- retrieval -------------------------------------------------------------
+TOP_K = 14
+MAX_HISTORY_MESSAGES = 6
 
 
 def api_key() -> str:

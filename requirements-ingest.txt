@@ -4,6 +4,8 @@ pymupdf
 pytesseract
 pillow
 chromadb
+scikit-learn
+scipy
 python-dotenv
 uvicorn
 pytest

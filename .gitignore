@@ -6,6 +6,7 @@ venv/
 .vercel/
 data/
 chroma_db/
+extract_cache/
 embeddings_cache.json
 ingested_files.json
 rag_index.zip
