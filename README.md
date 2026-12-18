@@ -2,7 +2,7 @@
 
 A retrieval-augmented chatbot that answers questions about a set of financial reports (text PDFs, scanned pages, images) and shows the **document and page** behind every answer.
 
-**Live URL:**https://financial-jwatx0qqb-rani-s-projects1.vercel.app/
+**Live URL:** https://financial-rag-brown.vercel.app/
 
 ```
  data/*.pdf|png|jpg
